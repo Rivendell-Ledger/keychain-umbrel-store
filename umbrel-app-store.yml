@@ -1,2 +1,2 @@
-id: "kingdom" # Store ID. Lowercase letters and dashes only. Prefixes every app ID in this store.
-name: "Kingdom Apps" # Shown in umbrelOS as "Kingdom Apps App Store".
+id: "kingdom"  # Store ID. Lowercase letters and dashes only. Prefixes every app ID in this store.
+name: "Kingdom Apps"  # Shown in umbrelOS as "Kingdom Apps App Store".
