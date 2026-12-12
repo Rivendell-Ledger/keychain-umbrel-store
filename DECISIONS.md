@@ -80,7 +80,7 @@ paths and the secrets-scan output and is an internal gate artifact, not part of 
 - **8085 is a legal value.** It is already used by the official `gitea` package
   ([`gitea/umbrel-app.yml`](https://github.com/getumbrel/umbrel-apps/blob/17c53ae198aa099f1a9dd435deb2d84752a04b45/gitea/umbrel-app.yml)),
   so it is not reserved. Reserved/avoid: 80, 443, 2000, and 40000–49999 (VM forwards).
-- On the Shire, 8085 is currently bound by the **live non-Umbrel Keychain container**, so an
+- On the target device, 8085 is currently bound by the **live non-Umbrel Keychain container**, so an
   app installed on 8085 would collide at bind time. Hence `port: 8086` for the trial install and
   8085 only at cutover after the old container is stopped.
 - umbreld's install-time check only rejects a port promised to a VM
@@ -125,7 +125,7 @@ paths and the secrets-scan output and is an internal gate artifact, not part of 
 
 ## Unverified / judgment calls
 
-1. **No live Umbrel install was performed.** The Shire is off-limits for this task (no SSH, no
+1. **No live Umbrel install was performed.** The target device is off-limits for this task (no SSH, no
    state-changing MCP calls), so the manifest has not been exercised by umbreld itself. Port
    binding, icon rendering and data-directory permissions are verified from source only.
 2. **`CHANGE_ME` owner.** `icon`, `gallery`, `website`, `repo`, `support`, `submission` and the
@@ -146,8 +146,7 @@ paths and the secrets-scan output and is an internal gate artifact, not part of 
    `storage` (the zod schema parse is a TODO), so a malformed manifest may be accepted at
    registry-read time and fail later. Do not treat "it loaded" as schema validation.
 8. **Port 8085 vs. gitea** only matters if both apps are installed on the same device; gitea is
-   not installed on the Shire today (MCP `list_apps`: bitcoin, electrs, home-assistant,
-   lightning, tailscale, vaultwarden).
+   not installed on the target device today.
 9. **`PROXY_AUTH_ADD: "false"`** means anyone who can reach the app port gets Keychain's own
    login page directly, with no Umbrel gate. This is deliberate (phone clients, Tailscale URL),
    but it also means port 8086/8085 must not be exposed beyond the LAN/tailnet.
