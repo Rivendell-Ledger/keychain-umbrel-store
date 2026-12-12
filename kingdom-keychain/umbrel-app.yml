@@ -4,28 +4,34 @@ storage:
   dataRoot: data
 category: files
 name: Keychain
-version: "4.3.0"
+version: "4.3.1"
 tagline: A small self-hosted password manager for a private network
 icon: https://raw.githubusercontent.com/Rivendell-Ledger/keychain-umbrel-store/main/kingdom-keychain/icon.svg
 description: >-
-  Keychain is a small self-hosted password manager: a FastAPI service with an
-  SQLite vault, Argon2id master-password hashing, AES-256-GCM item encryption
-  and per-item keys.
+  Keychain is a small self-hosted password manager for a household or small
+  group: a FastAPI service with an SQLite vault. Items are encrypted with
+  AES-256-GCM under per-item keys, and master passwords are hashed with
+  Argon2id. It stores logins, secure notes, cards, SSH keys and 2FA (TOTP)
+  codes, and supports sharing items between users, import and export.
 
 
-  It is built for a private network such as Tailscale and is NOT a zero-knowledge
-  vault: the server holds an encryption key (needed for sharing items) and sees
-  the master key while you are signed in. Do not expose it to the public internet.
+  Encryption is done on the server. It is NOT zero-knowledge: the server sees
+  your master password and your data while you are signed in, and keeps each
+  user's derived key encrypted under a server key (server_encryption.key) so
+  that items can be shared. Anyone who holds the app's data folder (the database
+  and that key) can read every vault. Built for a private network such as
+  Tailscale; do not expose it to the public internet.
 
 
-  The vault keeps its database and server encryption key together in the app's
-  data folder. Back that folder up as a unit: a database restored without its
-  matching server_encryption.key cannot decrypt shared items.
+  Back up the data folder as a unit: the database and server_encryption.key must
+  be restored together. Keychain has no login rate limit or login two-factor and
+  has not been independently audited.
 
 
   **First run:** open the app, create the first account, and store the master
   password somewhere safe. There is no recovery if it is lost.
-releaseNotes: ""
+releaseNotes: >-
+  Accurate security wording, real screenshots, a fixed data folder for named volumes, and an MIT license.
 developer: Rivendell-Ledger
 website: https://github.com/Rivendell-Ledger/keychain-umbrel-store
 dependencies: []
@@ -33,9 +39,9 @@ repo: https://github.com/Rivendell-Ledger/keychain-umbrel-store
 support: https://github.com/Rivendell-Ledger/keychain-umbrel-store/issues
 port: 8086
 gallery:
-  - https://raw.githubusercontent.com/Rivendell-Ledger/keychain-umbrel-store/main/kingdom-keychain/gallery-1.svg
-  - https://raw.githubusercontent.com/Rivendell-Ledger/keychain-umbrel-store/main/kingdom-keychain/gallery-2.svg
-  - https://raw.githubusercontent.com/Rivendell-Ledger/keychain-umbrel-store/main/kingdom-keychain/gallery-3.svg
+  - https://raw.githubusercontent.com/Rivendell-Ledger/keychain-umbrel-store/main/kingdom-keychain/gallery/1-login.png
+  - https://raw.githubusercontent.com/Rivendell-Ledger/keychain-umbrel-store/main/kingdom-keychain/gallery/2-vault.png
+  - https://raw.githubusercontent.com/Rivendell-Ledger/keychain-umbrel-store/main/kingdom-keychain/gallery/3-item.png
 path: ""
 defaultUsername: ""
 defaultPassword: ""

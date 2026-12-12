@@ -1,16 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Keychain icon placeholder">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Keychain">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1f2937"/>
+      <stop offset="0" stop-color="#1e293b"/>
       <stop offset="1" stop-color="#0b1220"/>
-    </linearGradient>
-    <linearGradient id="key" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fbbf24"/>
-      <stop offset="1" stop-color="#f59e0b"/>
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <circle cx="200" cy="200" r="72" fill="none" stroke="url(#key)" stroke-width="36"/>
-  <path d="M250 250 L360 360" fill="none" stroke="url(#key)" stroke-width="36" stroke-linecap="round"/>
-  <path d="M322 322 L300 344 M356 356 L334 378" fill="none" stroke="url(#key)" stroke-width="28" stroke-linecap="round"/>
+  <g transform="rotate(45 256 256)" fill="#34d399">
+    <path fill-rule="evenodd" d="M256 70a88 88 0 1 1 0 176a88 88 0 0 1 0-176zm0 56a32 32 0 1 0 0 64a32 32 0 0 0 0-64z"/>
+    <rect x="238" y="236" width="36" height="200" rx="10"/>
+    <rect x="274" y="362" width="52" height="34" rx="9"/>
+    <rect x="274" y="408" width="38" height="30" rx="9"/>
+  </g>
 </svg>

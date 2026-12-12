@@ -18,7 +18,7 @@ services:
     #   kingdom-keychain:4.3-arm64-dev
     #   image ID sha256:e9da9b107cbf98cabed1b0ce8ef86adbeef922efac715c8983c7ab59d0a562c3
     #   linux/arm64, 66,520,578 bytes
-    image: ghcr.io/rivendell-ledger/kingdom-keychain:4.3.0@sha256:07530351a2951b0aa5da931fd8f0b0aa738703c21ad074f644bb396ab00fba64
+    image: ghcr.io/rivendell-ledger/kingdom-keychain:4.3.1@sha256:3e29f233e0ad98c27358fd7c44da7b148f24fac43b747e06ab54703a1d31a0ca
     user: "1000:1000"
     init: true
     restart: on-failure
