@@ -158,3 +158,8 @@ paths and the secrets-scan output and is an internal gate artifact, not part of 
     no `.dockerignore`; before any CI/GHCR build, add one (or keep using an explicit clean
     context) so `data/`, `backups/`, `archive/`, `deploy/`, `scripts/`, `systemd/`, `venv/`,
     `.env`, `*.db`, `*.key` and `__pycache__` can never enter the image.
+12. **Standalone `docker compose config` fails by design.** `app_proxy` has no image (umbrelOS
+    injects it), so plain compose reports "service app_proxy has neither an image nor a build
+    context". The package was rendered for validation with a temporary `alpine` override; the
+    volume source, `user`, ports and env were checked. yamllint: 0 errors (the only warnings are
+    `document-start`, because Umbrel manifests omit `---`).
