@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Keychain icon placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f2937"/>
+      <stop offset="1" stop-color="#0b1220"/>
+    </linearGradient>
+    <linearGradient id="key" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="200" cy="200" r="72" fill="none" stroke="url(#key)" stroke-width="36"/>
+  <path d="M250 250 L360 360" fill="none" stroke="url(#key)" stroke-width="36" stroke-linecap="round"/>
+  <path d="M322 322 L300 344 M356 356 L334 378" fill="none" stroke="url(#key)" stroke-width="28" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,37 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      # Umbrel-injected container name: <app-id>_<service-name>_1
+      APP_HOST: kingdom-keychain_web_1
+      # Internal port the Keychain container listens on (NOT the manifest port).
+      APP_PORT: 8085
+      # Keychain has its own auth; a second Umbrel login breaks the phone
+      # clients and the Tailscale-served UI.
+      PROXY_AUTH_ADD: "false"
+
+  web:
+    # PLACEHOLDER: replace CHANGE_ME and the zero digest with the real public
+    # GHCR image and its multi-arch manifest-list digest before publishing.
+    image: ghcr.io/CHANGE_ME/kingdom-keychain:4.3.0@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    user: "1000:1000"
+    init: true
+    restart: on-failure
+    stop_grace_period: 30s
+    environment:
+      DATABASE_PATH: /app/data/kingdom_keychain.db
+      ENVIRONMENT: production
+    volumes:
+      # SQLite database + server_encryption.key live here and must move together.
+      - ${APP_DATA_DIR}/data:/app/data
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://localhost:8085/health')
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s

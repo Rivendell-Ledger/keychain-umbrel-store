@@ -1,0 +1,12 @@
+# Keep vault data and secrets out of the store repository.
+.DS_Store
+*.db
+*.db-wal
+*.db-shm
+*.key
+.env
+kingdom-keychain/data/*
+!kingdom-keychain/data/.gitkeep
+
+# Internal pre-publish gate artifact (local paths, scan output); never public.
+PUBLISH_GATE.md

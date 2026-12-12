@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Keychain screenshot placeholder 1">
+  <rect width="1280" height="720" fill="#0b1220"/>
+  <rect x="80" y="80" width="1120" height="560" rx="24" fill="#111827" stroke="#374151" stroke-width="2"/>
+  <rect x="80" y="80" width="1120" height="72" rx="24" fill="#1f2937"/>
+  <circle cx="128" cy="116" r="10" fill="#ef4444"/><circle cx="160" cy="116" r="10" fill="#f59e0b"/><circle cx="192" cy="116" r="10" fill="#22c55e"/>
+  <text x="640" y="360" text-anchor="middle" font-family="sans-serif" font-size="42" fill="#e5e7eb">Keychain — placeholder screenshot 1</text>
+  <text x="640" y="412" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#9ca3af">Replace with a real vault UI screenshot before publishing</text>
+</svg>
