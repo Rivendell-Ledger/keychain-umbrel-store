@@ -5,12 +5,17 @@ storage:
 category: files
 name: Keychain
 version: "4.3.0"
-tagline: Self-hosted, zero-knowledge password manager for the Kingdom
-icon: https://raw.githubusercontent.com/CHANGE_ME/keychain-umbrel-store/main/kingdom-keychain/icon.svg
+tagline: A small self-hosted password manager for a private network
+icon: https://raw.githubusercontent.com/Rivendell-Ledger/keychain-umbrel-store/main/kingdom-keychain/icon.svg
 description: >-
-  Keychain is the Zumieo Kingdom's self-hosted password manager: a FastAPI
-  service with an SQLite vault, Argon2id master-password hashing, AES-256-GCM
-  item encryption and per-item keys.
+  Keychain is a small self-hosted password manager: a FastAPI service with an
+  SQLite vault, Argon2id master-password hashing, AES-256-GCM item encryption
+  and per-item keys.
+
+
+  It is built for a private network such as Tailscale and is NOT a zero-knowledge
+  vault: the server holds an encryption key (needed for sharing items) and sees
+  the master key while you are signed in. Do not expose it to the public internet.
 
 
   The vault keeps its database and server encryption key together in the app's
@@ -21,18 +26,18 @@ description: >-
   **First run:** open the app, create the first account, and store the master
   password somewhere safe. There is no recovery if it is lost.
 releaseNotes: ""
-developer: Zumieo Kingdom
-website: https://github.com/CHANGE_ME/keychain-umbrel-store
+developer: Rivendell-Ledger
+website: https://github.com/Rivendell-Ledger/keychain-umbrel-store
 dependencies: []
-repo: https://github.com/CHANGE_ME/keychain-umbrel-store
-support: https://github.com/CHANGE_ME/keychain-umbrel-store/issues
+repo: https://github.com/Rivendell-Ledger/keychain-umbrel-store
+support: https://github.com/Rivendell-Ledger/keychain-umbrel-store/issues
 port: 8086
 gallery:
-  - https://raw.githubusercontent.com/CHANGE_ME/keychain-umbrel-store/main/kingdom-keychain/gallery-1.svg
-  - https://raw.githubusercontent.com/CHANGE_ME/keychain-umbrel-store/main/kingdom-keychain/gallery-2.svg
-  - https://raw.githubusercontent.com/CHANGE_ME/keychain-umbrel-store/main/kingdom-keychain/gallery-3.svg
+  - https://raw.githubusercontent.com/Rivendell-Ledger/keychain-umbrel-store/main/kingdom-keychain/gallery-1.svg
+  - https://raw.githubusercontent.com/Rivendell-Ledger/keychain-umbrel-store/main/kingdom-keychain/gallery-2.svg
+  - https://raw.githubusercontent.com/Rivendell-Ledger/keychain-umbrel-store/main/kingdom-keychain/gallery-3.svg
 path: ""
 defaultUsername: ""
 defaultPassword: ""
-submitter: Dobby
-submission: https://github.com/CHANGE_ME/keychain-umbrel-store
+submitter: Rivendell-Ledger
+submission: https://github.com/Rivendell-Ledger/keychain-umbrel-store

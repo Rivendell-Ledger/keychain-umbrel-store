@@ -12,13 +12,13 @@ services:
       PROXY_AUTH_ADD: "false"
 
   web:
-    # PLACEHOLDER: replace CHANGE_ME and the zero digest with the real public
+    # PLACEHOLDER: replace rivendell-ledger and the zero digest with the real public
     # GHCR image and its multi-arch manifest-list digest before publishing.
     # Phase 1 local verification build (not published):
     #   kingdom-keychain:4.3-arm64-dev
     #   image ID sha256:e9da9b107cbf98cabed1b0ce8ef86adbeef922efac715c8983c7ab59d0a562c3
     #   linux/arm64, 66,520,578 bytes
-    image: ghcr.io/CHANGE_ME/kingdom-keychain:4.3.0@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    image: ghcr.io/rivendell-ledger/kingdom-keychain:4.3.0@sha256:07530351a2951b0aa5da931fd8f0b0aa738703c21ad074f644bb396ab00fba64
     user: "1000:1000"
     init: true
     restart: on-failure
